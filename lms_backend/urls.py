@@ -30,20 +30,20 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     #accounts
     path('trainer/register/',TrainerSignUpView.as_view()),
-
+    #token
     path('token/',ObtainAuthToken.as_view()),
-
+    #profile
     path('trainer/profile/',TrainerProfileRetriveUpdateView.as_view()),
-
+    #course
     path('course/',CourseListCreateView.as_view()),
 
     path('courses/<int:pk>/',CourseRetriveUpdateDeleteView.as_view()),
-
+    #module
     path('courses/<int:pk>/module/',ModuleCreateView.as_view()),
 
     path('module/<int:pk>/',ModuleRetriveUpdateDeleteView.as_view()),
 
-     # lesson
+    # lesson
     path("module/<int:pk>/lesson/",LessonCreateView.as_view()),
     path("lesson/<int:pk>/",LessonRetriveUpdateDestroyView.as_view()),
     
