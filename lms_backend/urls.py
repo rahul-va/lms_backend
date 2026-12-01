@@ -17,14 +17,17 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from accounts.views import TrainerSignUpView
+from accounts.views import StudentProfileRetriveUpdateView
 from rest_framework.authtoken.views import ObtainAuthToken
-from accounts.views import TrainerProfileRetriveUpdateView
+from accounts.views import TrainerProfileRetriveUpdateView,StudentSignUpView
 from course_management.views import CourseListCreateView
 from course_management.views import CourseRetriveUpdateDeleteView
 from module_management.views import ModuleCreateView
 from module_management.views import ModuleRetriveUpdateDeleteView
 from leason_management.views import LessonCreateView
 from leason_management.views import LessonRetriveUpdateDestroyView
+from enrollment_management.views import EnrollmentListView
+from enrollment_management.views import EnrollmentCreateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -46,5 +49,15 @@ urlpatterns = [
     # lesson
     path("module/<int:pk>/lesson/",LessonCreateView.as_view()),
     path("lesson/<int:pk>/",LessonRetriveUpdateDestroyView.as_view()),
+
+    #student
+
+    path("student/signup/",StudentSignUpView.as_view()),
+    path("student/profile/",StudentProfileRetriveUpdateView.as_view()),
+
+    #enrollment
+
+    path("enrollments/",EnrollmentListView.as_view()),
+    path("course/<int:pk>/enrollment/",EnrollmentCreateView.as_view()),
     
 ]

@@ -11,8 +11,8 @@ from rest_framework import authentication,permissions
 
 from module_management.models import Module
 
-from lesson_management.serializers import LessonSerializer
-from lesson_management.models import Lesson
+from .serializer import LessonSerializer
+from .models import Lesson
 
 class LessonCreateView(CreateAPIView):
 
