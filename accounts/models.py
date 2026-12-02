@@ -65,3 +65,18 @@ def created_student_profile(sender,instance,created,**kwargs):
         StudentProfile.objects.create(user=instance)
 
 post_save.connect(created_student_profile,sender=User)
+
+from django.core.mail import send_mail
+def invitation_send_mail(sender,instance,created,**kwargs):
+
+    if created and instance.role == "student":
+
+        send_mail(
+            "lms backend invitation",
+            "your account successfully created",
+            "rahulva302@gmail.com",
+            ["rahulva900@gmail.com"]
+        )
+        pass
+
+post_save.connect(invitation_send_mail,sender=User)
